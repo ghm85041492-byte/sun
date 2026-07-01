@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>이모티콘 계산기</title>
+
+<style>
+
+body{
+    margin:0;
+    background:#FFF8B5;
+    font-family:'맑은 고딕';
+    overflow:hidden;
+}
+
+h1{
+    text-align:center;
+    color:#ff6600;
+    font-size:45px;
+    text-shadow:3px 3px white;
+    margin-top:20px;
+}
+
+/* 웃는 얼굴 */
+.face{
+    width:520px;
+    height:520px;
+    background:#FFD93D;
+    border-radius:50%;
+    margin:auto;
+    position:relative;
+    margin-top:20px;
+    box-shadow:0px 0px 40px orange;
+}
+
+/* 꽃잎 */
+
+.petal{
+    width:120px;
+    height:70px;
+    background:#ffeb3b;
+    position:absolute;
+    border-radius:60px;
+    border:3px solid orange;
+}
+
+/* 꽃잎 위치 */
+
+.p1{top:-45px;left:200px;}
+.p2{top:10px;right:-70px;transform:rotate(40deg);}
+.p3{bottom:10px;right:-70px;transform:rotate(-40deg);}
+.p4{bottom:-45px;left:200px;}
+.p5{bottom:10px;left:-70px;transform:rotate(40deg);}
+.p6{top:10px;left:-70px;transform:rotate(-40deg);}
+.p7{top:60px;left:30px;transform:rotate(-60deg);}
+.p8{top:60px;right:30px;transform:rotate(60deg);}
+.p9{bottom:60px;left:30px;transform:rotate(60deg);}
+.p10{bottom:60px;right:30px;transform:rotate(-60deg);}
+
+/* 눈 */
+
+.eye{
+    width:35px;
+    height:35px;
+    background:black;
+    border-radius:50%;
+    position:absolute;
+    top:60px;
+}
+
+.leftEye{left:140px;}
+.rightEye{right:140px;}
+
+.mouth{
+    width:140px;
+    height:70px;
+    border-bottom:8px solid red;
+    border-radius:0 0 120px 120px;
+    position:absolute;
+    left:190px;
+    top:110px;
+}
+
+/* 계산기 */
+
+.calc{
+    position:absolute;
+    left:110px;
+    top:170px;
+}
+
+#display{
+    width:290px;
+    height:45px;
+    font-size:26px;
+    text-align:right;
+    border-radius:10px;
+    border:2px solid gray;
+}
+
+button{
+    width:65px;
+    height:55px;
+    margin:3px;
+    font-size:22px;
+    border-radius:15px;
+    border:none;
+    cursor:pointer;
+    background:white;
+}
+
+button:hover{
+    background:#ffeb99;
+    transform:scale(1.08);
+}
+
+.history{
+    width:290px;
+    height:90px;
+    overflow:auto;
+    background:white;
+    border-radius:10px;
+    margin-top:5px;
+    padding:5px;
+    font-size:15px;
+}
+
+.footer{
+    position:absolute;
+    bottom:15px;
+    width:100%;
+    text-align:center;
+    font-size:35px;
+    color:#ff3399;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<h1>😊🌻 이모티콘 계산기 🌻😊</h1>
+
+<div class="face">
+
+<div class="petal p1"></div>
+<div class="petal p2"></div>
+<div class="petal p3"></div>
+<div class="petal p4"></div>
+<div class="petal p5"></div>
+<div class="petal p6"></div>
+<div class="petal p7"></div>
+<div class="petal p8"></div>
+<div class="petal p9"></div>
+<div class="petal p10"></div>
+
+<div class="eye leftEye"></div>
+<div class="eye rightEye"></div>
+<div class="mouth"></div>
+
+<div class="calc">
+
+<input type="text" id="display">
+
+<br>
+
+<button onclick="press('7')">7</button>
+<button onclick="press('8')">8</button>
+<button onclick="press('9')">9</button>
+<button onclick="press('/')">÷</button>
+
+<br>
+
+<button onclick="press('4')">4</button>
+<button onclick="press('5')">5</button>
+<button onclick="press('6')">6</button>
+<button onclick="press('*')">×</button>
+
+<br>
+
+<button onclick="press('1')">1</button>
+<button onclick="press('2')">2</button>
+<button onclick="press('3')">3</button>
+<button onclick="press('-')">-</button>
+
+<br>
+
+<button onclick="press('0')">0</button>
+<button onclick="press('.')">.</button>
+<button onclick="calc()">=</button>
+<button onclick="press('+')">+</button>
+
+<br>
+
+<button onclick="clearAll()" style="width:275px;background:#ff9999;">C</button>
+
+<div class="history" id="history"></div>
+
+</div>
+
+</div>
+
+<div class="footer">
+🌻 I AM I 🌻
+</div>
+
+<script>
+
+let display=document.getElementById("display");
+let history=document.getElementById("history");
+
+/* 숫자 음 */
+
+const notes={
+"1":"도",
+"2":"레",
+"3":"미",
+"4":"파",
+"5":"솔",
+"6":"라",
+"7":"시",
+"8":"높은 도",
+"9":"높은 레",
+"0":"높은 미"
+};
+
+function speak(text){
+
+let s=new SpeechSynthesisUtterance(text);
+s.lang="ko-KR";
+speechSynthesis.cancel();
+speechSynthesis.speak(s);
+
+}
+
+function press(v){
+
+display.value+=v;
+
+if(notes[v]){
+    speak(notes[v]);
+}
+
+}
+
+function calc(){
+
+speak("계산이 시작됩니다");
+
+try{
+
+let exp=display.value;
+let result=eval(exp);
+
+history.innerHTML+=exp+" = <b>"+result+"</b><br>";
+
+display.value=result;
+
+}catch{
+
+display.value="오류";
+
+}
+
+}
+
+function clearAll(){
+
+display.value="";
+
+}
+
+</script>
+
+</body>
+</html>
